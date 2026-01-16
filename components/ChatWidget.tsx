@@ -2,15 +2,20 @@ import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Loader2, Bot } from 'lucide-react';
 import { streamChatResponse } from '../services/geminiService';
 import { ChatMessage } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: 'Hello. I am the RDS Virtual Assistant. How can I help you with our services today?' }
-  ]);
+  const { t, language } = useLanguage();
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Initialize greeting when language changes or on first load
+  useEffect(() => {
+    setMessages([{ role: 'model', text: t('chat.welcome') }]);
+  }, [language]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -25,7 +30,7 @@ export const ChatWidget: React.FC = () => {
     setIsStreaming(true);
 
     try {
-      const stream = streamChatResponse(messages, userMsg.text);
+      const stream = streamChatResponse(messages, userMsg.text, language);
       let fullResponse = '';
       
       setMessages(prev => [...prev, { role: 'model', text: '' }]);
@@ -63,10 +68,10 @@ export const ChatWidget: React.FC = () => {
               <Bot size={18} />
             </div>
             <div>
-              <h3 className="text-white font-bold text-sm">RDS Assistant</h3>
+              <h3 className="text-white font-bold text-sm">{t('chat.header')}</h3>
               <p className="text-xs text-blue-200 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
-                Online
+                {t('chat.online')}
               </p>
             </div>
           </div>
@@ -101,7 +106,7 @@ export const ChatWidget: React.FC = () => {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask about our services..."
+              placeholder={t('chat.placeholder')}
               className="flex-grow bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-rds-accent"
             />
             <button 

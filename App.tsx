@@ -8,24 +8,27 @@ import { OpenPositions } from './components/OpenPositions';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ChatWidget } from './components/ChatWidget';
+import { LanguageProvider } from './contexts/LanguageContext';
 
 const App: React.FC = () => {
   return (
-    <div className="bg-rds-background min-h-screen text-slate-800 font-sans selection:bg-rds-accent selection:text-white">
-      <Navbar />
-      
-      <main>
-        <Hero />
-        <About />
-        <Expertise />
-        <Development />
-        <OpenPositions />
-        <Contact />
-      </main>
+    <LanguageProvider>
+      <div className="bg-rds-background min-h-screen text-slate-800 font-sans selection:bg-rds-accent selection:text-white">
+        <Navbar />
+        
+        <main>
+          <Hero />
+          <About />
+          <Expertise />
+          <Development />
+          <OpenPositions />
+          <Contact />
+        </main>
 
-      <Footer />
-      <ChatWidget />
-    </div>
+        <Footer />
+        <ChatWidget />
+      </div>
+    </LanguageProvider>
   );
 };
 

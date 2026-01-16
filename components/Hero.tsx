@@ -1,8 +1,11 @@
 import React from 'react';
 import { ArrowDown, CheckCircle2 } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Hero: React.FC = () => {
+  const { t } = useLanguage();
+
   const scrollTo = (id: string) => {
     const el = document.querySelector(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -31,13 +34,13 @@ export const Hero: React.FC = () => {
         <div className="space-y-8">
           <Reveal>
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight tracking-tight text-rds-primary">
-              Engineering software that <span className="text-transparent bg-clip-text bg-gradient-to-r from-rds-accent to-blue-600">scales</span> with your mission.
+              {t('hero.title.prefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-rds-accent to-blue-600">{t('hero.title.highlight')}</span> {t('hero.title.suffix')}
             </h1>
           </Reveal>
           
           <Reveal delay={200}>
             <p className="text-xl text-slate-600 leading-relaxed max-w-xl">
-              RDS designs and builds systems, web platforms, mobile apps, and IoT solutions—delivered with strong governance and measurable outcomes.
+              {t('hero.subtitle')}
             </p>
           </Reveal>
 
@@ -47,13 +50,13 @@ export const Hero: React.FC = () => {
                 onClick={() => scrollTo('#contact')}
                 className="px-8 py-4 bg-rds-primary text-white font-bold rounded hover:bg-rds-accent transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
               >
-                Start a Project
+                {t('hero.cta.start')}
               </button>
               <button 
                 onClick={() => scrollTo('#expertise')}
                 className="px-8 py-4 border-2 border-rds-primary text-rds-primary font-medium rounded hover:bg-rds-primary hover:text-white transition-all"
               >
-                Explore Expertise
+                {t('hero.cta.explore')}
               </button>
             </div>
           </Reveal>
@@ -61,9 +64,9 @@ export const Hero: React.FC = () => {
           <Reveal delay={600}>
             <div className="flex flex-wrap gap-6 pt-4 border-t border-slate-200">
               {[
-                "End-to-end delivery",
-                "Scalable architectures",
-                "Secure by design"
+                t('hero.check.delivery'),
+                t('hero.check.scale'),
+                t('hero.check.secure')
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 text-sm font-medium text-slate-600">
                   <CheckCircle2 className="w-4 h-4 text-rds-accent" />

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,11 +16,11 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Expertise', href: '#expertise' },
-    { name: 'Development', href: '#development' },
-    { name: 'Careers', href: '#careers' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('nav.about'), href: '#about' },
+    { name: t('nav.expertise'), href: '#expertise' },
+    { name: t('nav.development'), href: '#development' },
+    { name: t('nav.careers'), href: '#careers' },
+    { name: t('nav.contact'), href: '#contact' },
   ];
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -28,6 +30,10 @@ export const Navbar: React.FC = () => {
       element.scrollIntoView({ behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
+  };
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'en' ? 'sr' : 'en');
   };
 
   return (
@@ -43,9 +49,13 @@ export const Navbar: React.FC = () => {
         <a 
           href="#hero" 
           onClick={(e) => handleScrollTo(e, '#hero')}
-          className="text-2xl font-bold tracking-tighter text-rds-primary hover:text-rds-accent transition-colors"
+          className="flex items-center transition-opacity hover:opacity-80"
         >
-          RDS
+          <img 
+            src="/logo.svg" 
+            alt="RDS Logo" 
+            className="h-10 w-auto object-contain" 
+          />
         </a>
 
         {/* Desktop Menu */}
@@ -60,22 +70,42 @@ export const Navbar: React.FC = () => {
               {link.name}
             </a>
           ))}
+          
+          <div className="h-6 w-px bg-slate-300 mx-2"></div>
+          
+          <button 
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 text-sm font-bold text-slate-600 hover:text-rds-primary transition-colors"
+          >
+            <Globe size={16} />
+            {language.toUpperCase()}
+          </button>
+
           <a
             href="#contact"
             onClick={(e) => handleScrollTo(e, '#contact')}
             className="text-sm font-bold bg-rds-primary text-white px-6 py-2.5 rounded hover:bg-rds-accent transition-all duration-300"
           >
-            Let's Talk
+            {t('nav.contact')}
           </a>
         </div>
 
         {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-rds-primary"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
+        <div className="md:hidden flex items-center gap-4">
+            <button 
+                onClick={toggleLanguage}
+                className="flex items-center gap-1 text-sm font-bold text-rds-primary"
+            >
+                <Globe size={18} />
+                {language.toUpperCase()}
+            </button>
+            <button
+                className="text-rds-primary"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+                {isMobileMenuOpen ? <X /> : <Menu />}
+            </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -100,7 +130,7 @@ export const Navbar: React.FC = () => {
             onClick={(e) => handleScrollTo(e, '#contact')}
             className="text-lg font-bold text-rds-primary mt-2"
           >
-            Let's Talk &rarr;
+            {t('nav.mobile.contact')} &rarr;
           </a>
         </div>
       </div>

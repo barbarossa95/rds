@@ -2,15 +2,18 @@ import React from 'react';
 import { Reveal } from './Reveal';
 import { Layout, Server, Cloud, Database, Lock, TestTube } from 'lucide-react';
 import { ExpertiseItem } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Expertise: React.FC = () => {
+  const { t } = useLanguage();
+
   const items: ExpertiseItem[] = [
-    { title: "Solution Architecture", description: "Designing scalable, resilient system blueprints aligned with business goals.", icon: <Server className="w-6 h-6"/> },
-    { title: "UI/UX Design", description: "User-centric interfaces backed by solid design systems and research.", icon: <Layout className="w-6 h-6"/> },
-    { title: "Cloud & DevOps", description: "Infrastructure as Code, CI/CD pipelines, and cloud-native strategies.", icon: <Cloud className="w-6 h-6"/> },
-    { title: "Data & Integrations", description: "Seamless API ecosystems and high-throughput data processing.", icon: <Database className="w-6 h-6"/> },
-    { title: "Cybersecurity", description: "Securing applications from code to cloud with industry standards.", icon: <Lock className="w-6 h-6"/> },
-    { title: "QA & Automation", description: "Comprehensive testing strategies to ensure defect-free releases.", icon: <TestTube className="w-6 h-6"/> },
+    { title: t('expertise.arch.title'), description: t('expertise.arch.desc'), icon: <Server className="w-6 h-6"/> },
+    { title: t('expertise.ui.title'), description: t('expertise.ui.desc'), icon: <Layout className="w-6 h-6"/> },
+    { title: t('expertise.cloud.title'), description: t('expertise.cloud.desc'), icon: <Cloud className="w-6 h-6"/> },
+    { title: t('expertise.data.title'), description: t('expertise.data.desc'), icon: <Database className="w-6 h-6"/> },
+    { title: t('expertise.sec.title'), description: t('expertise.sec.desc'), icon: <Lock className="w-6 h-6"/> },
+    { title: t('expertise.qa.title'), description: t('expertise.qa.desc'), icon: <TestTube className="w-6 h-6"/> },
   ];
 
   return (
@@ -18,10 +21,10 @@ export const Expertise: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <Reveal>
           <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-rds-accent font-semibold tracking-wider text-sm uppercase">Capabilities</span>
-            <h2 className="text-4xl font-bold text-rds-primary mt-4 mb-6">Technical Expertise</h2>
+            <span className="text-rds-accent font-semibold tracking-wider text-sm uppercase">{t('expertise.label')}</span>
+            <h2 className="text-4xl font-bold text-rds-primary mt-4 mb-6">{t('expertise.title')}</h2>
             <p className="text-slate-600">
-              We bring a comprehensive toolkit to every engagement, ensuring no part of your stack is left to chance.
+              {t('expertise.subtitle')}
             </p>
           </div>
         </Reveal>

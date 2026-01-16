@@ -10,7 +10,8 @@ View your app in AI Studio: https://ai.studio/apps/drive/1u8Jb8DjsiefbdC7OBV6apY
 
 ## Run Locally
 
-**Prerequisites:** Node.js
+**Prerequisites:**  Node.js
+
 
 1. Install dependencies:
    `npm install`

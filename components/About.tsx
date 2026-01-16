@@ -1,40 +1,42 @@
 import React, { useState } from 'react';
 import { Reveal } from './Reveal';
 import { Terminal, Shield, Workflow, Target, ChevronRight } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const About: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const { t } = useLanguage();
 
   const steps = [
     { 
-      title: "Discover", 
-      description: "We don't just take orders; we investigate the problem. Our engineering leads conduct deep-dive workshops to understand your legacy infrastructure, business goals, and technical constraints before writing a single line of code.",
-      detail: "Stakeholder Interviews • Technical Audits • Feasibility Studies"
+      title: t('about.phases.discover.title'), 
+      description: t('about.phases.discover.desc'),
+      detail: t('about.phases.discover.detail')
     },
     { 
-      title: "Design", 
-      description: "Architecture is our blueprint. We design high-availability systems with a focus on modularity and security. You receive detailed technical specifications, database schemas, and API contracts for approval.",
-      detail: "System Architecture • Database Modeling • API Design"
+      title: t('about.phases.design.title'), 
+      description: t('about.phases.design.desc'),
+      detail: t('about.phases.design.detail')
     },
     { 
-      title: "Build", 
-      description: "We develop in rapid, transparent two-week sprints. Our code is strictly typed, heavily tested, and documented. You have full visibility into the codebase and progress via our CI/CD pipelines.",
-      detail: "Clean Code • CI/CD Integration • Bi-weekly Sprints"
+      title: t('about.phases.build.title'), 
+      description: t('about.phases.build.desc'),
+      detail: t('about.phases.build.detail')
     },
     { 
-      title: "Validate", 
-      description: "Quality is not an afterthought. We employ automated regression testing, load testing for peak traffic, and rigorous security scanning to ensure the system is bulletproof before launch.",
-      detail: "Automated Testing • Security Audits • Load Testing"
+      title: t('about.phases.validate.title'), 
+      description: t('about.phases.validate.desc'),
+      detail: t('about.phases.validate.detail')
     },
     { 
-      title: "Launch", 
-      description: "We execute zero-downtime deployments. Our launch protocols include blue-green deployment strategies and real-time monitoring to ensure immediate stability and performance.",
-      detail: "Blue-Green Deployment • Infrastructure setup • Analytics"
+      title: t('about.phases.launch.title'), 
+      description: t('about.phases.launch.desc'),
+      detail: t('about.phases.launch.detail')
     },
     { 
-      title: "Support", 
-      description: "Software requires care. We offer tiered SLAs for ongoing maintenance, security patching, and scaling support, ensuring your platform evolves with your business.",
-      detail: "24/7 Monitoring • SLA Support • Iterative Updates"
+      title: t('about.phases.support.title'), 
+      description: t('about.phases.support.desc'),
+      detail: t('about.phases.support.detail')
     }
   ];
 
@@ -47,8 +49,8 @@ export const About: React.FC = () => {
             {/* Left Side: Content Display */}
             <div className="space-y-8 lg:sticky lg:top-32 transition-all duration-300">
               <h2 className="text-4xl font-bold text-rds-primary">
-                Systems Engineering.<br/>
-                <span className="text-slate-400">Refined for the modern web.</span>
+                {t('about.heading')}<br/>
+                <span className="text-slate-400">{t('about.subheading')}</span>
               </h2>
               <div className="h-1 w-20 bg-rds-accent"></div>
               
@@ -60,16 +62,16 @@ export const About: React.FC = () => {
                   {steps[activeStep].description}
                 </p>
                 <div className="mt-6 pt-6 border-t border-slate-100">
-                    <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Key Activities</p>
+                    <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">{t('about.key_activities')}</p>
                     <p className="text-rds-primary font-medium">{steps[activeStep].detail}</p>
                 </div>
               </div>
               
               <ul className="space-y-4 pt-8 border-t border-slate-100">
                 {[
-                  { icon: <Target className="w-5 h-5 text-rds-accent"/>, text: "Product thinking + engineering rigor" },
-                  { icon: <Workflow className="w-5 h-5 text-rds-accent"/>, text: "Delivery governance & transparency" },
-                  { icon: <Shield className="w-5 h-5 text-rds-accent"/>, text: "Security and performance-first" },
+                  { icon: <Target className="w-5 h-5 text-rds-accent"/>, text: t('about.list.product') },
+                  { icon: <Workflow className="w-5 h-5 text-rds-accent"/>, text: t('about.list.governance') },
+                  { icon: <Shield className="w-5 h-5 text-rds-accent"/>, text: t('about.list.security') },
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-700">
                     {item.icon}
@@ -84,8 +86,8 @@ export const About: React.FC = () => {
               <div className="absolute top-0 right-0 p-4 opacity-5 text-rds-primary">
                 <Workflow size={120} />
               </div>
-              <h3 className="text-xl font-bold text-rds-primary mb-2">How we work</h3>
-              <p className="text-sm text-slate-500 mb-8">Select a phase to learn more</p>
+              <h3 className="text-xl font-bold text-rds-primary mb-2">{t('about.work.title')}</h3>
+              <p className="text-sm text-slate-500 mb-8">{t('about.work.subtitle')}</p>
               
               <div className="space-y-6 relative before:absolute before:left-[19px] before:top-4 before:bottom-4 before:w-[2px] before:bg-slate-200">
                 {steps.map((step, index) => (
@@ -108,7 +110,7 @@ export const About: React.FC = () => {
                         <div className="flex justify-between items-center">
                             <span className={`text-xs uppercase tracking-wider font-semibold transition-colors ${
                                 index === activeStep ? 'text-rds-accent' : 'text-slate-400'
-                            }`}>Phase 0{index + 1}</span>
+                            }`}>{t('about.phase_prefix')} 0{index + 1}</span>
                             {index === activeStep && <ChevronRight size={16} className="text-rds-accent" />}
                         </div>
                         <p className={`text-lg font-medium transition-colors ${

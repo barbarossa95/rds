@@ -2,52 +2,55 @@ import React from 'react';
 import { Reveal } from './Reveal';
 import { ServiceItem } from '../types';
 import { Monitor, Globe, Smartphone, Cpu, Layers, Code2, Server, Database } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Development: React.FC = () => {
+  const { t } = useLanguage();
+
   const services: (ServiceItem & { id: string, icon: any, tech: string[] })[] = [
     {
       id: "system",
-      title: "System Development",
+      title: t('dev.system.title'),
       icon: Layers,
-      description: "We architect the invisible backbone of your business. Our focus is on high-throughput, fault-tolerant backend systems that handle millions of transactions securely. We build systems designed to survive infrastructure failures and scale horizontally.",
+      description: t('dev.system.desc'),
       deliverables: ["Microservices Architecture", "Enterprise Resource Planning (ERP)", "High-Availability APIs", "Event-Driven Systems"],
-      bestFor: "Complex Operations & Scale",
+      bestFor: t('dev.system.best'),
       tech: ["Java/Spring Boot", "Go", ".NET Core", "Kafka", "PostgreSQL"]
     },
     {
       id: "web",
-      title: "Web Development",
+      title: t('dev.web.title'),
       icon: Globe,
-      description: "We build modern, reactive web applications that feel like native desktop software. Focusing on performance (Core Web Vitals), accessibility (WCAG), and SEO, we deliver customer-facing portals and complex internal dashboards.",
+      description: t('dev.web.desc'),
       deliverables: ["SaaS Platforms", "Customer Portals", "Analytics Dashboards", "Progressive Web Apps (PWA)"],
-      bestFor: "Customer-facing Products",
+      bestFor: t('dev.web.best'),
       tech: ["React / Next.js", "TypeScript", "Tailwind CSS", "Node.js", "GraphQL"]
     },
     {
       id: "app",
-      title: "App Development",
+      title: t('dev.app.title'),
       icon: Smartphone,
-      description: "Native and cross-platform mobile experiences without compromise. We implement offline-first architectures and secure local storage to ensure your workforce or customers can operate anywhere.",
+      description: t('dev.app.desc'),
       deliverables: ["iOS & Android Apps", "Offline-first Architectures", "Secure Biometric Auth", "Real-time Sync"],
-      bestFor: "Mobile Workforce",
+      bestFor: t('dev.app.best'),
       tech: ["React Native", "Swift", "Kotlin", "SQLite", "Firebase"]
     },
     {
       id: "software",
-      title: "Custom Software",
+      title: t('dev.soft.title'),
       icon: Monitor,
-      description: "Tailored solutions for niche problems. Whether it's migrating a legacy monolith to the cloud or building a specific desktop tool for hardware control, we engineer specific solutions where off-the-shelf software fails.",
+      description: t('dev.soft.desc'),
       deliverables: ["Desktop Applications", "Legacy Migration", "Automated Reporting Tools", "System Integration"],
-      bestFor: "Specialized Tooling",
+      bestFor: t('dev.soft.best'),
       tech: ["Electron", "Python", "Rust", "C++", "Docker"]
     },
     {
       id: "iot",
-      title: "IoT Solutions",
+      title: t('dev.iot.title'),
       icon: Cpu,
-      description: "Bridging the gap between physical hardware and the digital cloud. We collect, process, and visualize telemetry data from thousands of devices in real-time, enabling predictive maintenance and remote control.",
+      description: t('dev.iot.desc'),
       deliverables: ["Device Telemetry", "Edge Computing Logic", "Real-time Alerting", "MQTT Broker Setup"],
-      bestFor: "Industrial & Hardware Tech",
+      bestFor: t('dev.iot.best'),
       tech: ["MQTT", "Azure IoT Hub", "AWS IoT", "Raspberry Pi", "InfluxDB"]
     },
   ];
@@ -63,11 +66,9 @@ export const Development: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <Reveal>
           <div className="mb-16">
-            <h2 className="text-4xl font-bold text-white mb-6">Development Services</h2>
+            <h2 className="text-4xl font-bold text-white mb-6">{t('dev.title')}</h2>
             <p className="text-xl text-blue-100 max-w-3xl leading-relaxed">
-              We define development not just by the code we write, but by the problems we solve. 
-              Our engineering teams are vertically integrated to handle the entire lifecycle of a digital product, 
-              ensuring consistency from the database layer to the user interface.
+              {t('dev.desc')}
             </p>
           </div>
         </Reveal>
@@ -94,7 +95,7 @@ export const Development: React.FC = () => {
                     <div className="grid md:grid-cols-2 gap-8 pt-6 border-t border-slate-100">
                       <div>
                         <span className="flex items-center gap-2 text-xs uppercase text-slate-400 font-bold tracking-wider mb-3">
-                            <Server size={14} /> Typical Deliverables
+                            <Server size={14} /> {t('dev.deliverables')}
                         </span>
                         <ul className="space-y-2">
                           {service.deliverables.map((d, i) => (
@@ -107,7 +108,7 @@ export const Development: React.FC = () => {
                       </div>
                       <div>
                         <span className="flex items-center gap-2 text-xs uppercase text-slate-400 font-bold tracking-wider mb-3">
-                            <Code2 size={14} /> Core Technologies
+                            <Code2 size={14} /> {t('dev.tech')}
                         </span>
                         <div className="flex flex-wrap gap-2">
                              {service.tech.map((t, i) => (
@@ -128,12 +129,12 @@ export const Development: React.FC = () => {
         <Reveal delay={300}>
           <div className="mt-16 border-t border-blue-800 pt-8">
             <div className="flex flex-wrap justify-between gap-6 items-center">
-              <span className="text-sm font-mono text-blue-300 uppercase">Enterprise Standards</span>
+              <span className="text-sm font-mono text-blue-300 uppercase">{t('dev.standards')}</span>
               <div className="flex flex-wrap gap-6 text-sm font-medium text-blue-100">
-                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> Clean Architecture</span>
-                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> CI/CD Automation</span>
-                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> TDD/BDD Testing</span>
-                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> ISO 27001 Compliance</span>
+                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> {t('dev.clean_arch')}</span>
+                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> {t('dev.cicd')}</span>
+                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> {t('dev.tdd')}</span>
+                <span className="flex items-center gap-2"><div className="w-1 h-1 bg-rds-accent rounded-full"></div> {t('dev.iso')}</span>
               </div>
             </div>
           </div>

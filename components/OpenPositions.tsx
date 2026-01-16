@@ -1,29 +1,32 @@
 import React from 'react';
 import { Reveal } from './Reveal';
 import { MapPin, Clock, ArrowRight, Briefcase } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const OpenPositions: React.FC = () => {
+  const { t } = useLanguage();
+
   const positions = [
     {
-      title: "Senior Back-end Engineer",
-      location: "Belgrade / Remote",
-      type: "Full-time",
+      title: t('careers.role.backend'),
+      location: t('careers.loc.belgrade'),
+      type: t('careers.type.fulltime'),
       department: "Engineering",
-      description: "Lead the design of high-scale distributed systems. Requires deep experience with Go, Kubernetes, and Event-Driven Architectures."
+      description: t('careers.role.backend.desc')
     },
     {
-      title: "Frontend Tech Lead",
-      location: "Remote (EU)",
-      type: "Full-time",
+      title: t('careers.role.frontend'),
+      location: t('careers.loc.eu'),
+      type: t('careers.type.fulltime'),
       department: "Web",
-      description: "Drive the technical vision for our client portals. Expert knowledge of React, TypeScript, and Micro-frontend patterns required."
+      description: t('careers.role.frontend.desc')
     },
     {
-      title: "DevOps Specialist",
-      location: "Belgerade",
-      type: "Full-time",
+      title: t('careers.role.devops'),
+      location: t('careers.loc.belgrade'),
+      type: t('careers.type.fulltime'),
       department: "Operations",
-      description: "Manage CI/CD pipelines and cloud infrastructure (AWS/Azure). Focus on automation, security, and observability."
+      description: t('careers.role.devops.desc')
     }
   ];
 
@@ -33,14 +36,14 @@ export const OpenPositions: React.FC = () => {
         <Reveal>
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
-                <span className="text-rds-accent font-semibold tracking-wider text-sm uppercase">Join the team</span>
-                <h2 className="text-4xl font-bold text-rds-primary mt-4">Open Positions</h2>
+                <span className="text-rds-accent font-semibold tracking-wider text-sm uppercase">{t('careers.label')}</span>
+                <h2 className="text-4xl font-bold text-rds-primary mt-4">{t('careers.title')}</h2>
                 <p className="text-slate-600 mt-4 text-lg">
-                We are always looking for exceptional engineers who care about code quality and architectural integrity.
+                {t('careers.desc')}
                 </p>
             </div>
             <a href="mailto:careers@rds-engineering.eu" className="text-rds-primary font-bold hover:text-rds-accent flex items-center gap-2 group">
-                View all roles <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
+                {t('careers.view_all')} <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
             </a>
           </div>
         </Reveal>
@@ -67,7 +70,7 @@ export const OpenPositions: React.FC = () => {
                     href={`mailto:careers@rds-engineering.eu?subject=Application: ${job.title}`}
                     className="shrink-0 px-6 py-3 rounded-lg border border-slate-200 text-rds-primary font-semibold hover:bg-rds-primary hover:text-white transition-colors"
                 >
-                    Apply Now
+                    {t('careers.apply')}
                 </a>
               </div>
             </Reveal>
@@ -76,12 +79,12 @@ export const OpenPositions: React.FC = () => {
           <Reveal delay={300}>
              <div className="bg-rds-background rounded-xl p-8 text-center border border-slate-200 mt-6">
                 <Briefcase className="w-8 h-8 text-rds-accent mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-rds-primary">Don't see your role?</h3>
+                <h3 className="text-lg font-bold text-rds-primary">{t('careers.missing.title')}</h3>
                 <p className="text-slate-600 mb-4 max-w-xl mx-auto">
-                    We are always open to spontaneous applications from talented engineers. Send your CV and portfolio to us.
+                    {t('careers.missing.desc')}
                 </p>
                 <a href="mailto:careers@rds-engineering.eu" className="text-rds-accent font-semibold hover:text-rds-primary">
-                    Email us at careers@rds-engineering.eu
+                    {t('careers.email_link')}
                 </a>
              </div>
           </Reveal>

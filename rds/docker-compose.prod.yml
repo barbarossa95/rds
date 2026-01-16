@@ -1,0 +1,51 @@
+services:
+  # Traefik reverse proxy
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+    restart: unless-stopped
+    command:
+      # Core configuration
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      # Entry points
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      # HTTP to HTTPS redirect
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      # Let's Encrypt configuration
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=${TRAEFIK_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      # Dashboard disabled (default - explicitly stated for clarity)
+      - "--api.insecure=false"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./letsencrypt:/letsencrypt"
+    networks:
+      - web
+    env_file:
+      - .env
+
+  vite-app:
+    build: .
+    container_name: vite-app
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vite-app.rule=Host(`${TRAEFIK_DOMAIN}`)" # ← Using env variable
+      - "traefik.http.routers.vite-app.entrypoints=websecure"
+      - "traefik.http.routers.vite-app.tls.certresolver=letsencrypt"
+      - "traefik.http.services.vite-app.loadbalancer.server.port=4000"
+    networks:
+      - web
+    env_file:
+      - .env
+
+networks:
+  web:
+    driver: bridge

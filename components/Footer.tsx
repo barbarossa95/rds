@@ -1,7 +1,7 @@
 import React from "react";
 import { Github, Linkedin, Twitter } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import logo from "../logo.svg";
+import logo from "../logo.svg?url";
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
